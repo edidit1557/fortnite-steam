@@ -1,0 +1,74 @@
+/* Theme language: Korean — the home header, the Big Picture chip and dates; js/dusk.js reads --gd-lang */
+:root { --gd-lang: ko; }
+
+/* Korean font: Pretendard (variable, assets/PretendardVariable.ttf) for Hangul only.
+   Steam draws nearly everything in "Motiva Sans", which has no Hangul, so Korean fell back to a
+   system face. Each rule below repeats the descriptors of one of Steam's own "Motiva Sans" faces
+   (steamui/css/sp.css) and adds Hangul's code points: the two then make one composite face, so
+   Latin letters and digits stay Motiva Sans and only Hangul is drawn in Pretendard. A face with
+   other descriptors would compete with Steam's instead of joining it. */
+@font-face { font-family: "Motiva Sans"; src: url('../../assets/PretendardVariable.ttf') format('truetype');
+  unicode-range: U+1100-11FF, U+3130-318F, U+A960-A97F, U+AC00-D7A3, U+D7B0-D7FF; }
+@font-face { font-family: "Motiva Sans"; src: url('../../assets/PretendardVariable.ttf') format('truetype'); font-style: italic;
+  unicode-range: U+1100-11FF, U+3130-318F, U+A960-A97F, U+AC00-D7A3, U+D7B0-D7FF; }
+@font-face { font-family: "Motiva Sans"; src: url('../../assets/PretendardVariable.ttf') format('truetype'); font-weight: 100;
+  unicode-range: U+1100-11FF, U+3130-318F, U+A960-A97F, U+AC00-D7A3, U+D7B0-D7FF; }
+@font-face { font-family: "Motiva Sans"; src: url('../../assets/PretendardVariable.ttf') format('truetype'); font-weight: 300;
+  unicode-range: U+1100-11FF, U+3130-318F, U+A960-A97F, U+AC00-D7A3, U+D7B0-D7FF; }
+@font-face { font-family: "Motiva Sans"; src: url('../../assets/PretendardVariable.ttf') format('truetype'); font-weight: 300; font-style: italic;
+  unicode-range: U+1100-11FF, U+3130-318F, U+A960-A97F, U+AC00-D7A3, U+D7B0-D7FF; }
+@font-face { font-family: "Motiva Sans"; src: url('../../assets/PretendardVariable.ttf') format('truetype'); font-weight: 500;
+  unicode-range: U+1100-11FF, U+3130-318F, U+A960-A97F, U+AC00-D7A3, U+D7B0-D7FF; }
+@font-face { font-family: "Motiva Sans"; src: url('../../assets/PretendardVariable.ttf') format('truetype'); font-weight: 700;
+  unicode-range: U+1100-11FF, U+3130-318F, U+A960-A97F, U+AC00-D7A3, U+D7B0-D7FF; }
+@font-face { font-family: "Motiva Sans"; src: url('../../assets/PretendardVariable.ttf') format('truetype'); font-weight: 700; font-style: italic;
+  unicode-range: U+1100-11FF, U+3130-318F, U+A960-A97F, U+AC00-D7A3, U+D7B0-D7FF; }
+@font-face { font-family: "Motiva Sans"; src: url('../../assets/PretendardVariable.ttf') format('truetype'); font-weight: 800;
+  unicode-range: U+1100-11FF, U+3130-318F, U+A960-A97F, U+AC00-D7A3, U+D7B0-D7FF; }
+@font-face { font-family: "Motiva Sans"; src: url('../../assets/PretendardVariable.ttf') format('truetype'); font-weight: 900;
+  unicode-range: U+1100-11FF, U+3130-318F, U+A960-A97F, U+AC00-D7A3, U+D7B0-D7FF; }
+
+/* The same for the few places Steam names another face than "Motiva Sans" (monospace labels,
+   a couple of dialogs). Steam's own "Roboto-Mono" faces (sp.css: normal and italic,
+   weight 100–700) are joined exactly as "Motiva Sans" is above. */
+@font-face { font-family: "Roboto-Mono"; src: url('../../assets/PretendardVariable.ttf') format('truetype'); font-style: normal; font-weight: 100 700;
+  unicode-range: U+1100-11FF, U+3130-318F, U+A960-A97F, U+AC00-D7A3, U+D7B0-D7FF; }
+@font-face { font-family: "Roboto-Mono"; src: url('../../assets/PretendardVariable.ttf') format('truetype'); font-style: italic; font-weight: 100 700;
+  unicode-range: U+1100-11FF, U+3130-318F, U+A960-A97F, U+AC00-D7A3, U+D7B0-D7FF; }
+/* "Roboto Mono" (with a space) is no face at all on Windows, so Hangul alone is added to it */
+@font-face { font-family: "Roboto Mono"; src: url('../../assets/PretendardVariable.ttf') format('truetype'); font-weight: 100 900;
+  unicode-range: U+1100-11FF, U+3130-318F, U+A960-A97F, U+AC00-D7A3, U+D7B0-D7FF; }
+/* the theme's own number face */
+@font-face { font-family: 'GlassDuskNum'; src: url('../../assets/PretendardVariable.ttf') format('truetype'); font-weight: 800;
+  unicode-range: U+1100-11FF, U+3130-318F, U+A960-A97F, U+AC00-D7A3, U+D7B0-D7FF; }
+
+/* System faces: Arial, Helvetica, Consolas. Naming one of them in an @font-face
+   hides the installed font of that name, so each comes back first as itself, through local(),
+   for every weight and style Windows installs; then Pretendard is added for Hangul. Latin text
+   in these faces is drawn exactly as before. Helvetica is not on Windows, where it means Arial.
+   Lucida Console is left alone: Steam names it only after Consolas, which already has Hangul, and
+   as a web font its bold would lose the extra width Windows gives the bold it fakes for it. */
+@font-face { font-family: "Arial"; src: local("Arial"), local("ArialMT"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Arial"; src: url('../../assets/PretendardVariable.ttf') format('truetype'); font-weight: 400; font-style: normal; unicode-range: U+1100-11FF, U+3130-318F, U+A960-A97F, U+AC00-D7A3, U+D7B0-D7FF; }
+@font-face { font-family: "Arial"; src: local("Arial Bold"), local("Arial-BoldMT"); font-weight: 700; font-style: normal; }
+@font-face { font-family: "Arial"; src: url('../../assets/PretendardVariable.ttf') format('truetype'); font-weight: 700; font-style: normal; unicode-range: U+1100-11FF, U+3130-318F, U+A960-A97F, U+AC00-D7A3, U+D7B0-D7FF; }
+@font-face { font-family: "Arial"; src: local("Arial Italic"), local("Arial-ItalicMT"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "Arial"; src: url('../../assets/PretendardVariable.ttf') format('truetype'); font-weight: 400; font-style: italic; unicode-range: U+1100-11FF, U+3130-318F, U+A960-A97F, U+AC00-D7A3, U+D7B0-D7FF; }
+@font-face { font-family: "Arial"; src: local("Arial Bold Italic"), local("Arial-BoldItalicMT"); font-weight: 700; font-style: italic; }
+@font-face { font-family: "Arial"; src: url('../../assets/PretendardVariable.ttf') format('truetype'); font-weight: 700; font-style: italic; unicode-range: U+1100-11FF, U+3130-318F, U+A960-A97F, U+AC00-D7A3, U+D7B0-D7FF; }
+@font-face { font-family: "Helvetica"; src: local("Helvetica"), local("Arial"), local("ArialMT"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Helvetica"; src: url('../../assets/PretendardVariable.ttf') format('truetype'); font-weight: 400; font-style: normal; unicode-range: U+1100-11FF, U+3130-318F, U+A960-A97F, U+AC00-D7A3, U+D7B0-D7FF; }
+@font-face { font-family: "Helvetica"; src: local("Helvetica Bold"), local("Arial Bold"), local("Arial-BoldMT"); font-weight: 700; font-style: normal; }
+@font-face { font-family: "Helvetica"; src: url('../../assets/PretendardVariable.ttf') format('truetype'); font-weight: 700; font-style: normal; unicode-range: U+1100-11FF, U+3130-318F, U+A960-A97F, U+AC00-D7A3, U+D7B0-D7FF; }
+@font-face { font-family: "Helvetica"; src: local("Helvetica Oblique"), local("Arial Italic"), local("Arial-ItalicMT"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "Helvetica"; src: url('../../assets/PretendardVariable.ttf') format('truetype'); font-weight: 400; font-style: italic; unicode-range: U+1100-11FF, U+3130-318F, U+A960-A97F, U+AC00-D7A3, U+D7B0-D7FF; }
+@font-face { font-family: "Helvetica"; src: local("Helvetica Bold Oblique"), local("Arial Bold Italic"), local("Arial-BoldItalicMT"); font-weight: 700; font-style: italic; }
+@font-face { font-family: "Helvetica"; src: url('../../assets/PretendardVariable.ttf') format('truetype'); font-weight: 700; font-style: italic; unicode-range: U+1100-11FF, U+3130-318F, U+A960-A97F, U+AC00-D7A3, U+D7B0-D7FF; }
+@font-face { font-family: "Consolas"; src: local("Consolas"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Consolas"; src: url('../../assets/PretendardVariable.ttf') format('truetype'); font-weight: 400; font-style: normal; unicode-range: U+1100-11FF, U+3130-318F, U+A960-A97F, U+AC00-D7A3, U+D7B0-D7FF; }
+@font-face { font-family: "Consolas"; src: local("Consolas Bold"), local("Consolas-Bold"); font-weight: 700; font-style: normal; }
+@font-face { font-family: "Consolas"; src: url('../../assets/PretendardVariable.ttf') format('truetype'); font-weight: 700; font-style: normal; unicode-range: U+1100-11FF, U+3130-318F, U+A960-A97F, U+AC00-D7A3, U+D7B0-D7FF; }
+@font-face { font-family: "Consolas"; src: local("Consolas Italic"), local("Consolas-Italic"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "Consolas"; src: url('../../assets/PretendardVariable.ttf') format('truetype'); font-weight: 400; font-style: italic; unicode-range: U+1100-11FF, U+3130-318F, U+A960-A97F, U+AC00-D7A3, U+D7B0-D7FF; }
+@font-face { font-family: "Consolas"; src: local("Consolas Bold Italic"), local("Consolas-BoldItalic"); font-weight: 700; font-style: italic; }
+@font-face { font-family: "Consolas"; src: url('../../assets/PretendardVariable.ttf') format('truetype'); font-weight: 700; font-style: italic; unicode-range: U+1100-11FF, U+3130-318F, U+A960-A97F, U+AC00-D7A3, U+D7B0-D7FF; }
