@@ -23,6 +23,8 @@ $game     = 'FortniteClient-Win64-Shipping'   # the game itself, not the _EAC_EO
 $epicLink = 'com.epicgames.launcher://apps/Fortnite?action=launch&silent=true'
 $maxWait  = [TimeSpan]::FromHours(10)          # longest update / login wait
 $graceSec = 30                                  # a self-restart of the game within this keeps the session
+# Fortnite's own starters: a self-restart of the game comes back through these
+$starters = 'FortniteLauncher', 'FortniteClient-Win64-Shipping_EAC_EOS', 'FortniteClient-Win64-Shipping_EAC', 'FortniteClient-Win64-Shipping_BE'
 
 function Test-Game { [bool](Get-Process -Name $game -ErrorAction SilentlyContinue) }
 
@@ -36,16 +38,20 @@ function Wait-GameStart {
   return $true
 }
 
-# Stay until the game is gone (and has not come back within the grace period)
+# Stay until the game is gone. A game that restarts itself does so through its starters, so only
+# while one of them is up is it given up to $graceSec to come back; after a crash, a forced close or
+# a plain exit none is, and the run ends at once, so Steam stops showing Fortnite as running.
+# (A fixed 30-second wait here kept Steam showing it for half a minute after every crash.)
 function Wait-GameEnd {
   while ($true) {
     Wait-Process -Name $game -ErrorAction SilentlyContinue
+    $deadline = (Get-Date).AddSeconds($graceSec)
     $back = $false
-    for ($i = 0; $i -lt $graceSec / 2; $i++) {
-      Start-Sleep -Seconds 2
+    while ((Get-Date) -lt $deadline -and (Get-Process -Name $starters -ErrorAction SilentlyContinue)) {
       if (Test-Game) { $back = $true; break }
+      Start-Sleep -Milliseconds 500
     }
-    if (-not $back) { return }
+    if (-not $back -and -not (Test-Game)) { return }
   }
 }
 
